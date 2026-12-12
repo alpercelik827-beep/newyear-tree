@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The New Year Tree 2027</title>
+<meta name="description" content="A giant New Year tree made of thousands of photos. Take a tile for $20, upload your photo and become part of the picture before midnight.">
+<meta property="og:title" content="The New Year Tree 2027">
+<meta property="og:description" content="Thousands of photos, one tree. Put yours on it before midnight.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l10 24H6z' fill='%231d6b40'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23ffcf3f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081230;--bg2:#101d45;--ink:#f4f6fb;--mut:#b6c0dc;--red:#e23b4a;--gold:#f5c451;--line:#2a3870}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(30px,5.5vw,50px)}h2{font-size:clamp(22px,3.5vw,30px);margin-bottom:8px}h3{font-size:20px;margin:8px 0 4px}
+a{color:var(--gold)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button,.btn{min-height:44px;border-radius:12px;border:0;padding:10px 16px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--red);color:#fff}.sec{background:#ffffff1c;color:var(--ink)}.gold{background:var(--gold);color:#2a1d00}
+header{max-width:1240px;margin:auto;padding:16px 16px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+#top{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#lang{background:#ffffff14;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px}
+#lang option{color:#000}
+#cdl{font-size:13px;color:var(--mut);text-align:end}
+#cd{display:flex;gap:6px}
+#cd div{background:#ffffff12;border-radius:12px;padding:6px 8px;text-align:center;min-width:56px}
+#cd b{display:block;font:700 24px/1 Fredoka,sans-serif}#cd span{font-size:13px;color:var(--mut)}
+main{max-width:1240px;margin:auto;padding:0 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+#wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:82vh;background:#3a2516;border-radius:18px;overflow:hidden;touch-action:none;cursor:grab}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#cv{display:block;width:100%;height:100%}
+#sel{position:absolute;display:none;border:calc(2px / var(--s,1)) solid #fff;box-shadow:0 0 0 calc(1px / var(--s,1)) #000;pointer-events:none}
+#zoom{position:absolute;inset-inline-end:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+#zoom button{width:44px;padding:0;background:#000a;color:#fff;font-size:22px}
+@media(max-width:600px){#top{align-items:flex-start;width:100%}#cdl{text-align:start}}
+#hint{position:absolute;inset-inline-start:10px;top:10px;background:#000a;padding:4px 10px;border-radius:10px;font-size:13px;pointer-events:none}
+#fill{margin-top:10px}#bar{height:10px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+#fill p{margin:6px 0 0;color:var(--mut);font-size:14px}
+#panel{background:var(--bg2);border-radius:18px;padding:18px;align-self:start;scroll-margin-top:12px}
+.pics{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.pics canvas,.pics img{border-radius:10px;width:120px;height:120px;object-fit:cover;background:#0006}
+.cap{font-size:13px;color:var(--mut);text-align:center}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-inline-end:6px;border:1px solid #fff4}
+.tag{display:inline-block;background:var(--gold);color:#2a1d00;font-weight:700;border-radius:8px;padding:0 8px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:19px;margin:8px 0;overflow-wrap:anywhere}.mut{color:var(--mut)}
+#ov{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:10px;z-index:10}
+.mod{background:var(--bg2);border-radius:18px;padding:18px;width:min(560px,100%);max-height:94vh;overflow:auto}
+.mod label{display:block;margin-top:10px;font-weight:700;font-size:15px}
+.mod input[type=text],.mod input[type=email],.mod textarea{width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0008;color:var(--ink)}
+.ar{font-size:24px;color:var(--gold)}.dot{width:44px;height:44px;border-radius:50%;display:inline-block;border:2px solid #fff6}
+.full{width:100%;margin-top:12px}.err{color:#ff9aa3;font-weight:700;min-height:1.5em;margin:8px 0 0}
+.ok{text-align:center}.ok code{background:#0008;padding:6px 10px;border-radius:8px;display:inline-block;margin:6px 0;font-size:18px;overflow-wrap:anywhere}
+#how{background:#f4f6fb;color:#121a36}
+#how .in{max-width:1240px;margin:auto;padding:32px 16px}
+.steps{display:grid;gap:20px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps b{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;font:700 20px Fredoka,sans-serif}
+.steps p{margin:0;max-width:60ch}
+footer{max-width:1240px;margin:auto;padding:20px 16px 40px;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i="title">The New Year Tree 2027</h1><p data-i="tag">Put your photo on the world's New Year tree.</p></div>
+  <div id="top">
+    <select id="lang" aria-label="Language"></select>
+    <div id="cdl"></div>
+    <div id="cd"><div><b id="cdd">0</b><span data-i="d">days</span></div><div><b id="cdh">0</b><span data-i="h">hours</span></div><div><b id="cdm">0</b><span data-i="m">min</span></div><div><b id="cds">0</b><span data-i="s">sec</span></div></div>
+  </div>
+</header>
+<main>
+  <section>
+    <div id="wrap">
+      <div id="stage"><canvas id="cv"></canvas><div id="sel"></div></div>
+            <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Fit" style="font-size:16px">⤢</button></div>
+    </div>
+    <div id="fill"><div id="bar"><i id="bari"></i></div><p id="fillt"></p></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<section id="how"><div class="in"><div class="steps">
+  <div><b>1</b><h3 data-i="h1"></h3><p data-i="p1"></p></div>
+  <div><b>2</b><h3 data-i="h2"></h3><p data-i="p2"></p></div>
+  <div><b>3</b><h3 data-i="h3"></h3><p data-i="p3"></p></div>
+</div></div></section>
+<footer><p id="sealt"></p></footer>
+<div id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="spots.js"></script>
+<script src="demo.js"></script>
+<script>window.IMG=new Image();IMG.onload=()=>{const s=document.createElement('script');s.src='app.js';document.body.append(s)};IMG.src='tree.jpg';</script>
+</body>
+</html>
